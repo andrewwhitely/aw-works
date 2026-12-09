@@ -11,13 +11,13 @@ export default function Bookmarks() {
 				<title>Bookmarks | {metaData.name}</title>
 				<meta name="description" content="Links worth saving." />
 			</Helmet>
-			<p className="text-sm text-[#666666] mb-8">
+			<p className="text-sm text-muted mb-8">
 				Things worth saving. Updated as I find them.
 			</p>
 			<div className="space-y-10">
 				{categories.map((category) => (
 					<div key={category}>
-						<h2 className="text-sm font-medium tracking-widest uppercase text-[#666666] mb-4">
+						<h2 className="text-sm font-medium tracking-widest uppercase text-muted mb-4">
 							{category}
 						</h2>
 						<div>
@@ -29,12 +29,12 @@ export default function Bookmarks() {
 										href={bookmark.url}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-baseline justify-between gap-6 py-3 border-b border-[#e0e0e0] group"
+										className="flex items-baseline justify-between gap-6 py-3 border-b border-line group"
 									>
-										<span className="text-sm font-medium text-[#111111] group-hover:text-[#666666] transition-colors shrink-0">
+										<span className="text-sm font-medium text-ink group-hover:text-muted transition-colors shrink-0">
 											{bookmark.title}
 										</span>
-										<span className="text-sm text-[#999999] hidden sm:block text-right">
+										<span className="text-sm text-faint hidden sm:block text-right">
 											{bookmark.description}
 										</span>
 									</a>

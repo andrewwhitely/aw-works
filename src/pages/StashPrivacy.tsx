@@ -91,16 +91,16 @@ export default function StashPrivacy() {
 			</Helmet>
 			<Link
 				to="/works/stash"
-				className="text-xs text-[#bbbbbb] hover:text-[#666666] transition-colors mb-4 inline-block link hover-1"
+				className="text-xs text-ghost hover:text-muted transition-colors mb-4 inline-block link hover-1"
 			>
 				← Stash
 			</Link>
 
 			<div className="mb-8">
-				<h1 className="text-2xl font-medium tracking-tight text-[#111111] mb-2">
+				<h1 className="text-2xl font-medium tracking-tight text-ink mb-2">
 					Privacy Policy
 				</h1>
-				<p className="text-sm text-[#999999]">
+				<p className="text-sm text-faint">
 					Stash &mdash; Effective {EFFECTIVE_DATE}
 				</p>
 			</div>
@@ -108,14 +108,14 @@ export default function StashPrivacy() {
 			<div className="space-y-8 max-w-2xl">
 				{sections.map((section) => (
 					<div key={section.title}>
-						<h2 className="text-sm font-medium text-[#111111] mb-3">
+						<h2 className="text-sm font-medium text-ink mb-3">
 							{section.title}
 						</h2>
 						{section.content &&
 							section.content.map((para, i) => (
 								<p
 									key={i}
-									className="text-sm text-[#444444] leading-relaxed mb-2 last:mb-0"
+									className="text-sm text-ink-2 leading-relaxed mb-2 last:mb-0"
 								>
 									{para}
 								</p>
@@ -125,9 +125,9 @@ export default function StashPrivacy() {
 								{section.items.map((item, i) => (
 									<li
 										key={i}
-										className="text-sm text-[#444444] leading-relaxed flex gap-2"
+										className="text-sm text-ink-2 leading-relaxed flex gap-2"
 									>
-										<span className="text-[#bbbbbb] shrink-0">
+										<span className="text-ghost shrink-0">
 											–
 										</span>
 										{item}

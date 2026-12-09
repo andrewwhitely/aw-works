@@ -1,5 +1,4 @@
-import '@fontsource/instrument-sans';
-import '@fontsource/fraunces';
+import '@fontsource-variable/outfit';
 import '@fontsource/jetbrains-mono';
 import './global.css';
 import React from 'react';

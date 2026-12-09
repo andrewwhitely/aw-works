@@ -52,7 +52,7 @@ export default function Current() {
 
 	return (
 		<footer className="mt-auto pt-4 pb-2">
-			<div className="flex flex-wrap place-content-start jusitfy-evenly gap-x-5 gap-y-2 text-xs items-center">
+			<div className="flex flex-wrap place-content-start gap-x-5 gap-y-2 text-xs items-center">
 				<span className="tabular-nums">
 					<StatusItem
 						icon={<ClockIcon />}
@@ -188,15 +188,15 @@ interface StatusItemProps {
 
 function StatusItem({ icon, label, value, href }: Partial<StatusItemProps>) {
 	return (
-		<span className="inline-flex items-center gap-1.5 text-[#999999]">
-			{icon && <span className="text-[#bbbbbb]">{icon}</span>}
+		<span className="inline-flex items-center gap-1.5 text-meta">
+			{icon && <span className="text-faint">{icon}</span>}
 			{label && <span className="sr-only">{label}:</span>}
 			{href ? (
 				<a
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="hover:text-[#111111] transition-colors underline decoration-[#dddddd] underline-offset-2 hover:decoration-[#999999]"
+					className="hover:text-ink transition-colors underline decoration-ghost underline-offset-2 hover:decoration-meta"
 				>
 					{value}
 				</a>

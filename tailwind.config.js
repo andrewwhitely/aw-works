@@ -6,13 +6,22 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ['var(--font-instrument-sans)', 'sans-serif'],
-				serif: ['var(--font-fraunces)', 'serif'],
+				sans: ['var(--font-body)'],
+				display: ['var(--font-display)'],
 				mono: ['var(--font-jetbrains-mono)', 'monospace'],
 			},
 			colors: {
-				secondary: '#666666',
-				subtle: '#e0e0e0',
+				paper: 'rgb(var(--c-paper) / <alpha-value>)',
+				surface: 'rgb(var(--c-surface) / <alpha-value>)',
+				ink: {
+					DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+					2: 'rgb(var(--c-ink-2) / <alpha-value>)',
+				},
+				muted: 'rgb(var(--c-muted) / <alpha-value>)',
+				meta: 'rgb(var(--c-meta) / <alpha-value>)',
+				faint: 'rgb(var(--c-faint) / <alpha-value>)',
+				ghost: 'rgb(var(--c-ghost) / <alpha-value>)',
+				line: 'rgb(var(--c-line) / <alpha-value>)',
 			},
 			typography: {
 				quoteless: {

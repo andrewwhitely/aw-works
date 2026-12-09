@@ -2,16 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Satoshi (Fontshare, self-hosted) */
+@font-face {
+	font-family: 'Satoshi';
+	src: url('./assets/fonts/satoshi-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Satoshi';
+	src: url('./assets/fonts/satoshi-500.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Satoshi';
+	src: url('./assets/fonts/satoshi-700.woff2') format('woff2');
+	font-weight: 600 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Colour tokens — space-separated RGB so Tailwind can add alpha (text-ink/60) */
+:root {
+	color-scheme: light;
+	--c-paper: 245 245 245;
+	--c-surface: 255 255 255;
+	--c-ink: 17 17 17;
+	--c-ink-2: 68 68 68;
+	--c-muted: 102 102 102;
+	--c-meta: 112 112 112;
+	--c-faint: 138 138 138;
+	--c-ghost: 187 187 187;
+	--c-line: 224 224 224;
+	--grain-alpha: 0.035;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--c-paper: 17 17 17;
+		--c-surface: 26 26 26;
+		--c-ink: 237 237 237;
+		--c-ink-2: 200 200 200;
+		--c-muted: 163 163 163;
+		--c-meta: 150 150 150;
+		--c-faint: 124 124 124;
+		--c-ghost: 85 85 85;
+		--c-line: 42 42 42;
+	--sh-class: #7aa7e0;
+	--sh-identifier: #c8d1dc;
+	--sh-sign: #8996a3;
+	--sh-string: #3cc4bd;
+	--sh-keyword: #ff6b5e;
+	--sh-comment: #8a8080;
+	--sh-jsxliterals: #9a9df0;
+	--sh-property: #f08a52;
+	--sh-entity: #f08a52;
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--c-paper: 17 17 17;
+	--c-surface: 26 26 26;
+	--c-ink: 237 237 237;
+	--c-ink-2: 200 200 200;
+	--c-muted: 163 163 163;
+	--c-meta: 150 150 150;
+	--c-faint: 124 124 124;
+	--c-ghost: 85 85 85;
+	--c-line: 42 42 42;
+	--sh-class: #7aa7e0;
+	--sh-identifier: #c8d1dc;
+	--sh-sign: #8996a3;
+	--sh-string: #3cc4bd;
+	--sh-keyword: #ff6b5e;
+	--sh-comment: #8a8080;
+	--sh-jsxliterals: #9a9df0;
+	--sh-property: #f08a52;
+	--sh-entity: #f08a52;
+}
+
 ::selection {
-	background-color: #111111;
-	color: #f5f5f5;
+	background-color: rgb(var(--c-ink));
+	color: rgb(var(--c-paper));
 }
 
 :root {
-	background-color: #f5f5f5;
-	color: #111111;
-	--font-instrument-sans: 'Instrument Sans', sans-serif;
-	--font-fraunces: 'Fraunces', serif;
+	background-color: rgb(var(--c-paper));
+	color: rgb(var(--c-ink));
+	--font-display: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+	--font-body: 'Satoshi', system-ui, sans-serif;
 	--font-jetbrains-mono: 'JetBrains Mono', monospace;
 	--sh-class: #2d5e9d;
 	--sh-identifier: #354150;
@@ -26,6 +110,22 @@
 
 html {
 	min-width: 360px;
+	/* Faint paper grain — an inline SVG noise tile, ~3% opacity */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* In dark mode the grain flips to light specks */
+html[data-theme='dark'] {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme='light']) {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+}
+
+.text-balance {
+	text-wrap: balance;
 }
 
 h1,
@@ -34,11 +134,29 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: var(--font-fraunces), serif;
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.035em;
 }
 
 .prose {
-	@apply text-[#111111];
+	@apply text-ink;
+	--tw-prose-body: rgb(var(--c-ink));
+	--tw-prose-headings: rgb(var(--c-ink));
+	--tw-prose-lead: rgb(var(--c-muted));
+	--tw-prose-links: rgb(var(--c-ink));
+	--tw-prose-bold: rgb(var(--c-ink));
+	--tw-prose-counters: rgb(var(--c-meta));
+	--tw-prose-bullets: rgb(var(--c-ghost));
+	--tw-prose-hr: rgb(var(--c-line));
+	--tw-prose-quotes: rgb(var(--c-ink-2));
+	--tw-prose-quote-borders: rgb(var(--c-line));
+	--tw-prose-captions: rgb(var(--c-meta));
+	--tw-prose-code: rgb(var(--c-ink));
+	--tw-prose-pre-code: rgb(var(--c-ink));
+	--tw-prose-pre-bg: rgb(var(--c-line));
+	--tw-prose-th-borders: rgb(var(--c-line));
+	--tw-prose-td-borders: rgb(var(--c-line));
 }
 
 .prose .anchor {
@@ -55,15 +173,15 @@ h6 {
 }
 
 .prose a {
-	@apply transition-all decoration-[#999999] underline-offset-2 decoration-[0.1em] font-normal text-[#111111];
+	@apply transition-all decoration-faint underline-offset-2 decoration-[0.1em] font-normal text-ink;
 }
 
 .prose a:hover {
-	@apply decoration-[#111111];
+	@apply decoration-ink;
 }
 
 .prose .anchor:after {
-	@apply text-neutral-300;
+	@apply text-ghost;
 	content: '#';
 }
 
@@ -72,7 +190,7 @@ h6 {
 }
 
 .prose pre {
-	@apply bg-[#ebebeb] rounded-lg overflow-x-auto;
+	@apply bg-line rounded-lg overflow-x-auto;
 }
 
 .prose code {
@@ -177,7 +295,7 @@ mark {
 		height: 2px;
 		bottom: 0;
 		left: 0;
-		background-color: #999999;
+		background-color: rgb(var(--c-faint));
 		transform: scaleX(0);
 		transform-origin: bottom right;
 		transition: transform 0.3s;

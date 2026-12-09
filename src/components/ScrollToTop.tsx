@@ -22,7 +22,7 @@ export function ScrollToTop() {
 						window.scrollTo({ top: 0, behavior: 'smooth' })
 					}
 					aria-label="Scroll to top"
-					className="fixed bottom-24 right-6 z-50 p-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors shadow-sm"
+					className="fixed bottom-24 right-6 z-50 p-2 rounded-full border border-line bg-surface/80 backdrop-blur-sm text-muted hover:text-ink hover:border-faint transition-colors shadow-sm"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"

@@ -23,9 +23,8 @@ export const friends: Partial<Friend>[] = [
 	},
 	{
 		name: 'Tre Wiggs',
-		description: 'Software Engineer @ Snap',
-		url: 'https://www.instagram.com/trwggs',
-		label: '@trwggs',
+		description: 'Founder @ IFGRP',
+		url: 'https://ifgrp.co',
 	},
 	{
 		name: 'Pari Gabriel',
