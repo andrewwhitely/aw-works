@@ -13,7 +13,7 @@ export const Products: Product[] = [
 	{
 		name: 'MacBook Pro 16"',
 		category: 'workspace',
-		description: ['2023', 'Apple M2 Max', '64GB RAM', '1TB Storage'],
+		description: ['2026', 'Apple M5 Pro', '24GB RAM', '1TB Storage'],
 	},
 	{
 		name: 'PC',
@@ -74,15 +74,29 @@ export const Products: Product[] = [
 		category: 'photography',
 	},
 	{
+		name: 'Mamiya 7',
+		category: 'photography',
+		description: ['6x7 Medium Format', '65mm f/4 Lens'],
+	},
+	{
+		name: 'Canon EOS 650',
+		category: 'photography',
+		description: ['35mm SLR', '50mm f/1.8 Lens, 28-105 f/3.5 - f/4.5 Lens, 85mm f/1.8 Lens'],
+	},
+	{
+		name: 'Godox iT32 Flash',
+		category: 'photography',
+	},
+	{
 		name: 'Visual Studio Code',
 		category: 'software',
 	},
 	{
-		name: 'Cursor',
+		name: 'Claude',
 		category: 'software',
 	},
 	{
-		name: 'Claude',
+		name: 'T3 Code',
 		category: 'software',
 	},
 	{
