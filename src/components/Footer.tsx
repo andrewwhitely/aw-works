@@ -1,4 +1,5 @@
 import { socialLinks } from '@/config';
+import { Link } from 'react-router-dom';
 import { nowData } from '@/data/now-data';
 import { useEffect, useState } from 'react';
 
@@ -53,10 +54,18 @@ export default function Footer() {
 	}, []);
 
 	return (
-		<footer className="mt-auto pt-4 border-t border-[#e0e0e0]">
+		<footer className="mt-auto pt-4">
 			<div className="flex items-center justify-between">
-				<span className="text-xs text-[#999999]">
-					&copy; {new Date().getFullYear()} &mdash; AW
+				<span className="flex items-center gap-4 text-xs text-meta">
+					<span>
+					&copy; {new Date().getFullYear()} &mdash;{' '}
+					<Link
+						to="/"
+						className="hover:text-ink transition-colors"
+					>
+						Andrew Whitely
+					</Link>
+					</span>
 				</span>
 				<div className="flex items-center gap-4">
 					{[
@@ -99,7 +108,8 @@ export default function Footer() {
 							}
 							rel="noopener noreferrer"
 							aria-label={label}
-							className="text-[#bbbbbb] hover:text-[#111111] transition-colors"
+							title={label}
+							className="-m-1.5 p-1.5 text-meta hover:text-ink transition-colors"
 						>
 							{icon}
 						</a>
@@ -324,15 +334,15 @@ interface StatusItemProps {
 
 function StatusItem({ icon, label, value, href }: Partial<StatusItemProps>) {
 	return (
-		<span className="inline-flex items-center gap-1.5 text-[#999999]">
-			{icon && <span className="text-[#bbbbbb]">{icon}</span>}
+		<span className="inline-flex items-center gap-1.5 text-faint">
+			{icon && <span className="text-ghost">{icon}</span>}
 			{label && <span className="sr-only">{label}:</span>}
 			{href ? (
 				<a
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="hover:text-[#111111] transition-colors underline decoration-[#dddddd] underline-offset-2 hover:decoration-[#999999]"
+					className="hover:text-ink transition-colors underline decoration-line underline-offset-2 hover:decoration-faint"
 				>
 					{value}
 				</a>

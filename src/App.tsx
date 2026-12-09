@@ -1,4 +1,5 @@
 import Footer from '@/components/Footer';
+import { CommandMenuProvider } from '@/components/CommandMenu';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { Navbar } from '@/components/Navbar';
 import { ScrollToTop } from '@/components/ScrollToTop';
@@ -198,25 +199,39 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
-	const [loading, setLoading] = useState(true);
+	// Splash only on a first visit to the homepage in a session — never in
+	// front of a deep link like a shared post.
+	const [loading, setLoading] = useState(() => {
+		if (window.location.pathname !== '/') return false;
+		try {
+			if (sessionStorage.getItem('aw-splash-seen')) return false;
+			sessionStorage.setItem('aw-splash-seen', '1');
+		} catch {
+			// storage unavailable — fall through and show it once
+		}
+		return true;
+	});
 
 	useEffect(() => {
+		if (!loading) return;
 		const timer = setTimeout(() => setLoading(false), 900);
 		return () => clearTimeout(timer);
-	}, []);
+	}, [loading]);
 
 	return (
 		<HelmetProvider>
 			<BrowserRouter>
+				<CommandMenuProvider>
 				<LoadingScreen visible={loading} />
 				<body className="antialiased min-h-screen flex flex-col mx-auto">
-					<main className="container mx-auto flex-1 min-w-0 my-2 md:my-6 flex flex-col px-6 sm:px-4 md:px-0 w-full">
+					<main className="container mx-auto flex-1 min-w-0 my-2 md:my-6 flex flex-col px-6 md:px-8 w-full">
 						<Navbar />
 						<AnimatedRoutes />
 						<Footer />
 					</main>
 				<ScrollToTop />
 				</body>
+				</CommandMenuProvider>
 			</BrowserRouter>
 		</HelmetProvider>
 	);

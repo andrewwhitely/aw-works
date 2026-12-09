@@ -49,35 +49,35 @@ export default function PinsSupport() {
 			</Helmet>
 			<Link
 				to="/works/pins"
-				className="text-xs text-[#bbbbbb] hover:text-[#666666] transition-colors mb-4 inline-block link hover-1"
+				className="text-xs text-ghost hover:text-muted transition-colors mb-4 inline-block link hover-1"
 			>
 				← Pins
 			</Link>
 
 			<div className="mb-8">
-				<h1 className="text-2xl font-medium tracking-tight text-[#111111] mb-2">
+				<h1 className="text-2xl font-medium tracking-tight text-ink mb-2">
 					Support
 				</h1>
-				<p className="text-sm text-[#999999]">
+				<p className="text-sm text-faint">
 					Pins &mdash; bowling scorecard &amp; stats tracker for iOS
 				</p>
 			</div>
 
 			<div className="space-y-8 max-w-2xl">
 				<div>
-					<h2 className="text-sm font-medium text-[#111111] mb-3">
+					<h2 className="text-sm font-medium text-ink mb-3">
 						Get in touch
 					</h2>
-					<p className="text-sm text-[#444444] leading-relaxed mb-2">
+					<p className="text-sm text-ink-2 leading-relaxed mb-2">
 						Have a question, found a bug, or want to request a feature?
 						I read every message and try to respond within a couple of
 						days.
 					</p>
-					<p className="text-sm text-[#444444] leading-relaxed">
+					<p className="text-sm text-ink-2 leading-relaxed">
 						Email{' '}
 						<a
 							href={`mailto:${CONTACT_EMAIL}?subject=Pins%20Support`}
-							className="link hover-1 text-[#111111]"
+							className="link hover-1 text-ink"
 						>
 							{CONTACT_EMAIL}
 						</a>
@@ -86,19 +86,19 @@ export default function PinsSupport() {
 				</div>
 
 				<div>
-					<h2 className="text-sm font-medium text-[#111111] mb-3">
+					<h2 className="text-sm font-medium text-ink mb-3">
 						Frequently asked questions
 					</h2>
 					<div className="space-y-6">
 						{faqs.map((faq) => (
 							<div key={faq.title}>
-								<h3 className="text-sm font-medium text-[#111111] mb-2">
+								<h3 className="text-sm font-medium text-ink mb-2">
 									{faq.title}
 								</h3>
 								{faq.content.map((para, i) => (
 									<p
 										key={i}
-										className="text-sm text-[#444444] leading-relaxed mb-2 last:mb-0"
+										className="text-sm text-ink-2 leading-relaxed mb-2 last:mb-0"
 									>
 										{para}
 									</p>

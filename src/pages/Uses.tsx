@@ -21,7 +21,7 @@ export default function Uses() {
 					content="Gear, software, and tools I use regularly."
 				/>
 			</Helmet>
-			<h1 className="mb-8 text-sm font-medium tracking-widest uppercase text-[#666666]">
+			<h1 className="mb-8 text-sm font-medium tracking-widest uppercase text-muted">
 				Uses
 			</h1>
 
@@ -31,21 +31,21 @@ export default function Uses() {
 					if (items.length === 0) return null;
 					return (
 						<div key={key}>
-							<p className="text-xs font-medium tracking-widest uppercase text-[#bbbbbb] mb-3">
+							<p className="text-xs font-medium tracking-widest uppercase text-ghost mb-3">
 								{label}
 							</p>
 							<ul>
 								{items.map((product, index) => (
 									<li key={index} className="py-1.5">
 										<div className="flex items-baseline gap-2">
-											<span className="text-sm text-[#111111] shrink-0">
+											<span className="text-sm text-ink shrink-0">
 												{product.name}
 											</span>
 											{product.description && (
-												<span className="flex-1 border-b border-dotted border-[#dddddd] mb-[3px] hidden sm:block" />
+												<span className="flex-1 border-b border-dotted border-line mb-[3px] hidden sm:block" />
 											)}
 											{product.description && (
-												<span className="text-xs text-[#999999] shrink-0 hidden sm:block">
+												<span className="text-xs text-faint shrink-0 hidden sm:block">
 													{Array.isArray(
 														product.description
 													)
@@ -57,7 +57,7 @@ export default function Uses() {
 											)}
 										</div>
 										{product.description && (
-											<p className="text-xs text-[#999999] mt-0.5 sm:hidden text-balance">
+											<p className="text-xs text-faint mt-0.5 sm:hidden text-balance">
 												{Array.isArray(
 													product.description
 												)

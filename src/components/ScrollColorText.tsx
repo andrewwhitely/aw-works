@@ -17,13 +17,13 @@ interface Props extends HTMLAttributes<HTMLElement> {
 	children?: ReactNode;
 }
 
+// Faint → ink, using the theme's colour tokens so it works in dark mode too
+const FROM = 'rgb(var(--c-faint))';
+const TO = 'rgb(var(--c-ink))';
+
 function interpolateColor(t: number): string {
-	// #aaaaaa → #111111
-	const from = 0xaa;
-	const to = 0x11;
-	const v = Math.round(from + (to - from) * Math.min(1, Math.max(0, t)));
-	const hex = v.toString(16).padStart(2, '0');
-	return `#${hex}${hex}${hex}`;
+	const pct = Math.round(Math.min(1, Math.max(0, t)) * 100);
+	return `color-mix(in srgb, ${TO} ${pct}%, ${FROM})`;
 }
 
 export function ScrollColorText({
@@ -34,7 +34,7 @@ export function ScrollColorText({
 	...props
 }: Props) {
 	const ref = useRef<HTMLElement>(null);
-	const color = useMotionValue('#aaaaaa');
+	const color = useMotionValue(FROM);
 	const { scrollY } = useScroll();
 
 	const update = () => {
@@ -48,7 +48,7 @@ export function ScrollColorText({
 		const atPageEnd =
 			window.scrollY + vh >= document.documentElement.scrollHeight - 4;
 		if (atPageEnd && rect.top >= 0 && rect.top < vh) {
-			color.set('#111111');
+			color.set(TO);
 			return;
 		}
 
@@ -56,12 +56,12 @@ export function ScrollColorText({
 		const enterLine = vh * 0.9; // starts transitioning as it enters viewport
 
 		if (rect.top < readingLine) {
-			color.set('#111111');
+			color.set(TO);
 		} else if (rect.top < enterLine) {
 			const t = 1 - (rect.top - readingLine) / (enterLine - readingLine);
 			color.set(interpolateColor(t));
 		} else {
-			color.set('#aaaaaa');
+			color.set(FROM);
 		}
 	};
 

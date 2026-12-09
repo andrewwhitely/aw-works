@@ -1,7 +1,7 @@
 import { BibGourmand } from '@/components/BibGourmand';
 import { MichelinStar } from '@/components/MichelinStar';
 import { ScrollColorText } from '@/components/ScrollColorText';
-import { metaData } from '@/config';
+import { metaData, socialLinks } from '@/config';
 import {
 	getAdjacentPosts,
 	getPostBySlug,
@@ -9,7 +9,7 @@ import {
 	readingTime,
 	type MDXComponent,
 } from '@/lib/mdx';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, Navigate, useParams } from 'react-router-dom';
@@ -40,71 +40,82 @@ export default function FieldNotesPost() {
 			</Helmet>
 			<Link
 				to="/fieldnotes"
-				className="text-xs text-[#bbbbbb] hover:text-[#666666] transition-colors mb-4 inline-block link hover-1"
+				className="text-xs text-meta hover:text-ink transition-colors mb-6 inline-block"
 			>
 				← All Field Notes
 			</Link>
-			{post.tags && post.tags.length > 0 && (
-				<div className="flex flex-wrap gap-2 mb-6">
-					{post.tags.map((tag) => (
-						<Link
-							key={tag}
-							to={`/fieldnotes/tags/${tag}`}
-							className="text-xs text-[#999999] border border-[#e0e0e0] rounded px-2 py-0.5 uppercase"
-						>
-							#{tag}
-						</Link>
-					))}
+			<header className="mb-12 max-w-2xl">
+				<h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-3">
+					{post.title}
+				</h1>
+				{post.excerpt && (
+					<p className="text-lg text-muted mb-5">{post.excerpt}</p>
+				)}
+				<div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-meta">
+					<time dateTime={post.date}>
+						{format(parseISO(post.date), 'MMMM d, yyyy')}
+					</time>
+					<span aria-hidden="true">·</span>
+					<span>{readingTime(post.wordCount)}</span>
+					{post.tags && post.tags.length > 0 && (
+						<>
+							<span aria-hidden="true">·</span>
+							<span className="flex flex-wrap gap-2">
+								{post.tags.map((tag) => (
+									<Link
+										key={tag}
+										to={`/fieldnotes/tags/${tag}`}
+										className="text-xs text-meta hover:text-ink border border-line hover:border-faint rounded px-2 py-0.5 uppercase transition-colors"
+									>
+										#{tag}
+									</Link>
+								))}
+							</span>
+						</>
+					)}
 				</div>
-			)}
-			<div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-12">
-				<span className="text-[#999999] text-sm">
-					{format(new Date(post.date), 'MMMM dd, yyyy')}
-				</span>
-				<span className="text-[#444] text-sm">·</span>
-				<span className="text-[#999999] text-sm">
-					{readingTime(post.wordCount)}
-				</span>
-				{/* {post.runtime && (
-          <>
-            <span className='text-[#444] text-sm'>·</span>
-            <span className='inline-flex items-center gap-1 text-xs font-mono text-[#888] border border-[#d8d8d8] rounded-sm px-2 py-0.5 tracking-wide'>
-              <span className='text-[#bbb]' aria-hidden='true'>
-                ▸
-              </span>
-              {post.runtime}
-            </span>
-          </>
-        )} */}
-			</div>
-			<div className="prose prose-neutral max-w-none">
+			</header>
+			<div className="prose prose-neutral max-w-2xl">
 				{PostComponent ? (
 					<PostComponent
 						components={{
 							p: (props: object) => (
 								<ScrollColorText {...props} />
 							),
-							h2: (props: object) => (
-								<ScrollColorText as="h2" {...props} />
-							),
-							h3: (props: object) => (
-								<ScrollColorText as="h3" {...props} />
-							),
 							MichelinStar,
 							BibGourmand,
 						}}
 					/>
 				) : (
-					<p className="text-[#999999]">Loading...</p>
+					<p className="text-meta">Loading…</p>
 				)}
 			</div>
 
+			<footer className="mt-12 max-w-2xl border-t border-line pt-6 flex flex-wrap items-start justify-between gap-4">
+				<p className="text-sm text-muted max-w-md">
+					Written by{' '}
+					<Link to="/about" className="text-ink hover:text-muted transition-colors">
+						Andrew Whitely
+					</Link>
+					, a software engineer. See{' '}
+					<Link to="/works" className="text-ink hover:text-muted transition-colors">
+						what I've built
+					</Link>{' '}
+					or{' '}
+					<a href={socialLinks.email} className="text-ink hover:text-muted transition-colors">
+						say hi
+					</a>
+					.
+				</p>
+				<ShareButton title={post.title} />
+			</footer>
+
 			{(prev || next) && (
-				<div className="mt-12 flex justify-between py-4">
+				<div className="mt-8 max-w-2xl flex justify-between gap-6 py-4">
 					{prev && (
 						<Link
 							to={`/fieldnotes/${prev.slug}`}
-							className="text-sm text-[#666666] hover:text-[#111111] transition-colors"
+							className="text-sm text-muted hover:text-ink transition-colors"
 						>
 							← {prev.title}
 						</Link>
@@ -112,7 +123,7 @@ export default function FieldNotesPost() {
 					{next && (
 						<Link
 							to={`/fieldnotes/${next.slug}`}
-							className="text-sm text-[#666666] hover:text-[#111111] transition-colors ml-auto"
+							className="text-sm text-muted hover:text-ink transition-colors ml-auto"
 						>
 							{next.title} →
 						</Link>
@@ -120,5 +131,40 @@ export default function FieldNotesPost() {
 				</div>
 			)}
 		</article>
+	);
+}
+
+function ShareButton({ title }: { title: string }) {
+	const [copied, setCopied] = useState(false);
+
+	const share = async () => {
+		const url = window.location.href;
+		if (navigator.share) {
+			try {
+				await navigator.share({ title, url });
+				return;
+			} catch (err) {
+				// user dismissed the sheet — nothing to do
+				if ((err as Error).name === 'AbortError') return;
+			}
+		}
+		try {
+			await navigator.clipboard.writeText(url);
+			setCopied(true);
+			setTimeout(() => setCopied(false), 2000);
+		} catch {
+			window.prompt('Copy this link:', url);
+		}
+	};
+
+	return (
+		<button
+			type="button"
+			onClick={share}
+			className="text-sm text-muted hover:text-ink border border-line hover:border-faint rounded px-3 py-1 transition-colors"
+			aria-live="polite"
+		>
+			{copied ? 'Link copied' : 'Share this note'}
+		</button>
 	);
 }

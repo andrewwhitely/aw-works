@@ -14,3 +14,8 @@ export const socialLinks = {
 	email: 'mailto:hey@aw.works',
 	letterboxd: 'https://letterboxd.com/andrewwhitely',
 };
+
+// Optional override for the homepage status line (the green dot).
+// Leave null to show your current role from experience-data, or set a string
+// like 'Open to senior frontend roles — hey@aw.works'.
+export const status: string | null = null;

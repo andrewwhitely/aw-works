@@ -1,7 +1,9 @@
 import { metaData } from '@/config';
+import { photoRolls, rollTitle } from '@/data/photo-rolls';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useSearchParams } from 'react-router-dom';
 import type { PhotoItem, PhotosResponse } from '../../functions/api/photos';
 
 const ALL_TAB = 'all';
@@ -48,7 +50,7 @@ function SkeletonGrid() {
 			{SKELETON_ASPECTS.map((aspect, i) => (
 				<motion.div
 					key={i}
-					className={`w-full ${aspect} bg-[#e0e0e0] mb-3 break-inside-avoid`}
+					className={`w-full ${aspect} bg-line mb-3 break-inside-avoid`}
 					{...pulse}
 					transition={{ ...pulse.transition, delay: i * 0.1 }}
 				/>
@@ -81,7 +83,7 @@ function PhotoCard({ photo }: { photo: PhotoItem }) {
 	return (
 		<div
 			ref={containerRef}
-			className="relative mb-3 break-inside-avoid overflow-hidden bg-[#e0e0e0]"
+			className="relative mb-3 break-inside-avoid overflow-hidden bg-line"
 		>
 			{!loaded && <motion.div className="absolute inset-0" {...pulse} />}
 			<div className={!loaded ? 'aspect-[3/4]' : undefined} aria-hidden />
@@ -100,6 +102,41 @@ function PhotoCard({ photo }: { photo: PhotoItem }) {
 	);
 }
 
+function RollHeader({ tag, count }: { tag: string; count?: number }) {
+	const roll = photoRolls[tag] ?? {};
+	const details = [roll.camera, roll.film, roll.place, roll.year].filter(
+		Boolean
+	);
+	return (
+		<header className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-4">
+			<h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+				{rollTitle(tag)}
+			</h2>
+			<p className="flex flex-wrap items-baseline gap-x-3 text-xs uppercase tracking-widest text-meta">
+				{details.map((d) => (
+					<span key={d}>{d}</span>
+				))}
+				{count !== undefined && (
+					<span className="tabular-nums">
+						{String(count).padStart(2, '0')} frames
+					</span>
+				)}
+			</p>
+		</header>
+	);
+}
+
+// Split photos into consecutive runs by folder, keeping API order
+function groupByRoll(photos: PhotoItem[]) {
+	const groups: { tag: string; photos: PhotoItem[] }[] = [];
+	for (const p of photos) {
+		const last = groups[groups.length - 1];
+		if (last && last.tag === p.tag) last.photos.push(p);
+		else groups.push({ tag: p.tag, photos: [p] });
+	}
+	return groups;
+}
+
 export default function Photos() {
 	const [photos, setPhotos] = useState<PhotoItem[]>(cache.photos ?? []);
 	const [cursor, setCursor] = useState<string | null>(cache.cursor ?? null);
@@ -108,7 +145,12 @@ export default function Photos() {
 		(cache.photos ?? []).length === 0
 	);
 	const [loadingMore, setLoadingMore] = useState(false);
-	const [activeTab, setActiveTab] = useState(ALL_TAB);
+	// The active album lives in the URL (?roll=europe) so it can be linked to,
+	// e.g. from the command menu
+	const [params, setParams] = useSearchParams();
+	const activeTab = params.get('roll') ?? ALL_TAB;
+	const setActiveTab = (tag: string) =>
+		setParams(tag === ALL_TAB ? {} : { roll: tag }, { replace: true });
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(false);
 	const scrollRef = useRef<HTMLDivElement>(null);
@@ -195,9 +237,12 @@ export default function Photos() {
 				<title>Photos | {metaData.name}</title>
 				<meta name="description" content="Film photography." />
 			</Helmet>
-			<p className="text-sm text-[#666666] mb-6">
+			<h1 className="mb-4 text-sm font-medium tracking-widest uppercase text-muted">
+				Photos
+			</h1>
+			{/* <p className="text-sm text-muted mb-6">
 				A collection of my photos, shot on film and digital.
-			</p>
+			</p> */}
 
 			{!initialLoading && allTabs.length > 1 && (
 				<div
@@ -218,11 +263,11 @@ export default function Photos() {
 								onClick={() => setActiveTab(tag)}
 								className={`text-xs font-medium tracking-widest uppercase transition-colors shrink-0 ${
 									activeTab === tag
-										? 'text-[#111111]'
-										: 'text-[#bbbbbb] hover:text-[#666666]'
+										? 'text-ink'
+										: 'text-meta hover:text-ink'
 								}`}
 							>
-								{tag}
+								{tag === ALL_TAB ? tag : rollTitle(tag)}
 							</button>
 						))}
 					</div>
@@ -233,9 +278,24 @@ export default function Photos() {
 				<SkeletonGrid />
 			) : (
 				<>
-					<div className="columns-1 sm:columns-2 gap-3">
-						{visible.map((photo) => (
-							<PhotoCard key={photo.key} photo={photo} />
+					<div className="space-y-12">
+						{groupByRoll(visible).map((group) => (
+							<section key={group.tag || 'untagged'}>
+								{group.tag && (
+									<RollHeader
+										tag={group.tag}
+										count={
+											// Exact count only once every page has loaded
+											cursor ? undefined : group.photos.length
+										}
+									/>
+								)}
+								<div className="columns-1 sm:columns-2 gap-3">
+									{group.photos.map((photo) => (
+										<PhotoCard key={photo.key} photo={photo} />
+									))}
+								</div>
+							</section>
 						))}
 					</div>
 
@@ -247,7 +307,7 @@ export default function Photos() {
 						>
 							{loadingMore && (
 								<motion.div
-									className="w-5 h-5 rounded-full border-2 border-[#e0e0e0] border-t-[#999]"
+									className="w-5 h-5 rounded-full border-2 border-line border-t-faint"
 									animate={{ rotate: 360 }}
 									transition={{
 										duration: 0.8,

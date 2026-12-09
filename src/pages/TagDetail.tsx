@@ -1,6 +1,6 @@
 import { metaData } from '@/config';
 import { getPostsByTag } from '@/lib/mdx';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { Helmet } from 'react-helmet-async';
 import { Link, Navigate, useParams } from 'react-router-dom';
 
@@ -23,12 +23,12 @@ export default function TagDetail() {
 			</Helmet>
 			<Link
 				to="/fieldnotes/tags"
-				className="text-xs text-[#bbbbbb] hover:text-[#666666] transition-colors mb-4 inline-block link hover-1"
+				className="text-xs text-meta hover:text-muted transition-colors mb-4 inline-block link hover-1"
 			>
 				← All Tags
 			</Link>
 			<div className="flex items-baseline gap-3 mb-4">
-				<h1 className="text-sm font-medium tracking-widest uppercase text-[#666666]">
+				<h1 className="text-sm font-medium tracking-widest uppercase text-muted">
 					Tag: {tag}
 				</h1>
 			</div>
@@ -39,12 +39,12 @@ export default function TagDetail() {
 							to={`/fieldnotes/${post.slug}`}
 							className="flex items-baseline gap-2 group"
 						>
-							<span className="text-sm text-[#111111] group-hover:text-[#666666] transition-colors shrink-0">
+							<span className="text-sm text-ink group-hover:text-muted transition-colors shrink-0">
 								{post.title}
 							</span>
-							<span className="flex-1 border-b border-dotted border-[#dddddd] mb-[3px]" />
-							<span className="text-xs text-[#bbbbbb] shrink-0 tabular-nums">
-								{format(new Date(post.date), 'MMM d, yyyy')}
+							<span className="flex-1 border-b border-dotted border-line mb-[3px]" />
+							<span className="text-xs text-meta shrink-0 tabular-nums">
+								{format(parseISO(post.date), 'MMM d, yyyy')}
 							</span>
 						</Link>
 					</li>
