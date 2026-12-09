@@ -4,7 +4,7 @@ import globals from 'globals';
 
 export default tseslint.config(
 	{
-		ignores: ['dist/**', 'node_modules/**', 'v2/**', '.claude/**', '.wrangler/**'],
+		ignores: ['dist/**', 'node_modules/**', '.claude/**', '.wrangler/**'],
 	},
 	{
 		files: ['**/*.{js,jsx,ts,tsx}'],
